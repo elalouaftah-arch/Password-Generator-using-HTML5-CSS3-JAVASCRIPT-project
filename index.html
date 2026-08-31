@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure strong password generator using cryptographic randomness.">
+    <title>Strong Password Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        <section class="password-card">
+
+            <div class="header">
+                <div class="icon">🔐</div>
+                <h1>Strong Password</h1>
+                <p>Generate secure and random passwords instantly.</p>
+            </div>
+
+            <!-- Password Output -->
+            <div class="password-output">
+                <input
+                    type="text"
+                    id="password"
+                    value=""
+                    readonly
+                    aria-label="Generated password"
+                >
+
+                <button id="copyBtn" class="copy-btn" type="button">
+                    Copy
+                </button>
+            </div>
+
+            <!-- Strength -->
+            <div class="strength-section">
+                <div class="strength-header">
+                    <span>Password Strength</span>
+                    <span id="strengthText">Strong</span>
+                </div>
+
+                <div class="strength-meter">
+                    <div id="strengthBar"></div>
+                </div>
+            </div>
+
+            <!-- Length -->
+            <div class="control-section">
+                <div class="control-header">
+                    <label for="length">Password Length</label>
+                    <span id="lengthValue">16</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="length"
+                    min="8"
+                    max="32"
+                    value="16"
+                >
+            </div>
+
+            <!-- Character Options -->
+            <div class="options">
+                <label class="checkbox-option">
+                    <input type="checkbox" id="uppercase" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Uppercase Letters <small>A-Z</small></span>
+                </label>
+
+                <label class="checkbox-option">
+                    <input type="checkbox" id="lowercase" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Lowercase Letters <small>a-z</small></span>
+                </label>
+
+                <label class="checkbox-option">
+                    <input type="checkbox" id="numbers" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Numbers <small>0-9</small></span>
+                </label>
+
+                <label class="checkbox-option">
+                    <input type="checkbox" id="symbols" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Symbols <small>!@#$%^&*</small></span>
+                </label>
+            </div>
+
+            <!-- Warning -->
+            <p id="warning" class="warning">
+                Select at least one character type.
+            </p>
+
+            <!-- Generate -->
+            <button id="generateBtn" class="generate-btn" type="button">
+                <span>Generate Password</span>
+                <span class="arrow">↻</span>
+            </button>
+
+            <div class="footer">
+                <span>🛡️ Cryptographically secure generation</span>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
